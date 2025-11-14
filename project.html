@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>E-Commerce Portal - Friend Version</title>
+  <meta charset="UTF-8">
+  <style>
+    body {font-family: Arial; background: #f2f2f2; margin: 0;}
+    header {background: #0077cc; color: white; padding: 15px;}
+    nav a {color: white; margin-right: 15px; text-decoration: none; font-weight: bold;}
+    main {padding: 20px;}
+    .card {background: white; padding: 15px; margin: 10px 0; border-radius: 8px;}
+    .product-box {
+      display: flex; 
+      align-items: center; 
+      margin-bottom: 15px; 
+      gap: 15px;
+    }
+    .product-box img {
+      width: 120px; 
+      height: 120px; 
+      border-radius: 8px; 
+      object-fit: cover;
+    }
+    button {padding: 8px; background:#0077cc; color:white; border:none; border-radius:5px; cursor:pointer;}
+    footer {text-align: center; background: #0077cc; color: white; padding: 10px; margin-top: 20px;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>E-Commerce Portal</h2>
+  <nav>
+    <a href="#" onclick="showHome()">Home</a>
+    <a href="#" onclick="showProducts()">Products</a>
+    <a href="#" onclick="showLogin()">Login</a>
+    <a href="#" onclick="showRegister()">Register</a>
+    <a href="#" onclick="showAbout()">About</a>
+    <a href="#" onclick="showContact()">Contact</a>
+  </nav>
+</header>
+
+<main id="content"></main>
+
+<footer>© 2025 E-Commerce Portal - Friend Version</footer>
+
+<script>
+
+  function showHome() {
+    document.getElementById('content').innerHTML = `
+      <div class='card'>
+        <h3>Welcome to our Online Shop!</h3>
+        <p>Find your favourite products and shop easily.</p>
+      </div>`;
+  }
+
+  function showProducts() {
+    document.getElementById('content').innerHTML = `
+      <div class='card'>
+        <h3>Products</h3>
+
+        <div class="product-box">
+          <img src="https://m.media-amazon.com/images/I/61bK6PMOC3L._SL1500_.jpg
+"alt="Mobile">
+          <div>
+            <h4>Mobile</h4>
+            <p>Price: ₹12,000</p>
+            <button onclick="alert('Added to Wishlist!')">Add to Wishlist</button>
+            <button onclick="alert('Order Placed Successfully!')">Order Now</button>
+          </div>
+        </div>
+
+        <div class="product-box">
+          <img src="https://m.media-amazon.com/images/I/71n1x3gdTgL._SL1500_.jpg
+
+" alt="Laptop">
+          <div>
+            <h4>Laptop</h4>
+            <p>Price: ₹45,000</p>
+            <button onclick="alert('Added to Wishlist!')">Add to Wishlist</button>
+            <button onclick="alert('Order Placed Successfully!')">Order Now</button>
+          </div>
+        </div>
+
+        <div class="product-box">
+          <img src="https://m.media-amazon.com/images/I/61UxbQceJ8L._SL1500_.jpg
+
+" alt="Headphones">
+          <div>
+            <h4>Headphones</h4>
+            <p>Price: ₹1,200</p>
+            <button onclick="alert('Added to Wishlist!')">Add to Wishlist</button>
+            <button onclick="alert('Order Placed Successfully!')">Order Now</button>
+          </div>
+        </div>
+
+      </div>`;
+  }
+
+  function showLogin() {
+    document.getElementById('content').innerHTML = `
+      <div class='card'>
+        <h3>Login</h3>
+        <label>Email:</label><br>
+        <input type='text' id='loginEmail'><br>
+        <label>Password:</label><br>
+        <input type='password' id='loginPass'><br>
+        <button onclick='checkLogin()'>Login</button>
+      </div>`;
+  }
+
+  function checkLogin() {
+    let email = document.getElementById('loginEmail').value;
+    let pass = document.getElementById('loginPass').value;
+
+    if(email && pass) alert("Login Successful!");
+    else alert("Please fill all fields");
+  }
+
+  function showRegister() {
+    document.getElementById('content').innerHTML = `
+      <div class='card'>
+        <h3>Register</h3>
+        <label>Name:</label><br>
+        <input type='text' id='regName'><br>
+        <label>Email:</label><br>
+        <input type='text' id='regEmail'><br>
+        <label>Password:</label><br>
+        <input type='password' id='regPass'><br>
+        <button onclick='checkRegister()'>Register</button>
+      </div>`;
+  }
+
+  function checkRegister() {
+    let name = document.getElementById('regName').value;
+    let email = document.getElementById('regEmail').value;
+    let pass = document.getElementById('regPass').value;
+
+    if(name && email && pass) alert("Registered Successfully!");
+    else alert("Please fill all fields");
+  }
+
+  function showAbout() {
+    document.getElementById('content').innerHTML = `
+      <div class='card'>
+        <h3>About Us</h3>
+        <p>This portal is created for educational purposes to understand how E-Commerce websites work.</p>
+      </div>`;
+  }
+
+  function showContact() {
+    document.getElementById('content').innerHTML = `
+      <div class='card'>
+        <h3>Contact Us</h3>
+        <label>Name:</label><br>
+        <input type='text'><br>
+        <label>Message:</label><br>
+        <input type='text'><br>
+        <button onclick="alert('Message Sent!')">Send</button>
+      </div>`;
+  }
+
+  // Load home by default
+  showHome();
+
+</script>
+
+</body>
+</html>
